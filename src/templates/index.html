@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editable PPTX Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="page-shell">
+    <div class="aurora aurora-left"></div>
+    <div class="aurora aurora-right"></div>
+    <main class="app-layout">
+      <aside class="side-panel">
+        <p class="eyebrow">Editable PPTX</p>
+        <h1>图片上传后自动生成并导出 PPTX</h1>
+        <p class="lead">
+          前端只负责上传、配置与下载交互；后端通过独立 API 完成识别、分析和 `.pptx` 导出。
+        </p>
+        <nav class="nav-links">
+          <a class="nav-link active" href="/">转换页面</a>
+          <a class="nav-link" href="/config">配置页面</a>
+        </nav>
+        <section class="status-card" id="health-card">
+          <div class="status-card-header">
+            <span>服务状态</span>
+            <span class="pill" id="health-pill">检测中</span>
+          </div>
+          <dl class="status-list">
+            <div>
+              <dt>MinerU</dt>
+              <dd id="mineru-status">检测中</dd>
+            </div>
+            <div>
+              <dt>百度 OCR</dt>
+              <dd id="ocr-status">检测中</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="content-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Convert</p>
+            <h2>上传图片并导出</h2>
+          </div>
+          <a class="text-link" href="/config">先去配置 API Key</a>
+        </div>
+
+        <form id="convert-form" class="card-grid">
+          <label class="dropzone card">
+            <input id="files" name="files" type="file" accept="image/*" multiple />
+            <span class="dropzone-copy">
+              <strong>拖入图片或点击选择</strong>
+              <span>支持 PNG、JPG、JPEG、WEBP、BMP，可一次上传多张。</span>
+            </span>
+          </label>
+
+          <div class="card preview-card">
+            <div class="card-title-row">
+              <h3>上传概览</h3>
+              <span class="pill" id="file-count">0 张图片</span>
+            </div>
+            <ul class="file-list" id="file-list">
+              <li>尚未选择文件</li>
+            </ul>
+          </div>
+
+          <div class="card form-card">
+            <h3>导出参数</h3>
+            <div class="form-grid">
+              <label>
+                <span>导出文件名</span>
+                <input id="filename" name="filename" type="text" placeholder="editable-slides.pptx" />
+              </label>
+              <label>
+                <span>提取方式</span>
+                <select id="extractor_method" name="extractor_method">
+                  <option value="hybrid">hybrid</option>
+                </select>
+              </label>
+              <label>
+                <span>背景修复</span>
+                <select id="inpaint_method" name="inpaint_method">
+                  <option value="baidu">baidu</option>
+                </select>
+              </label>
+              <label>
+                <span>递归深度</span>
+                <input id="max_depth" name="max_depth" type="number" min="1" value="1" />
+              </label>
+              <label>
+                <span>并行任务数</span>
+                <input id="max_workers" name="max_workers" type="number" min="1" value="4" />
+              </label>
+            </div>
+            <button id="submit-button" class="primary-button" type="submit">开始转换并导出</button>
+          </div>
+        </form>
+
+        <section class="card result-card">
+          <div class="card-title-row">
+            <h3>执行结果</h3>
+            <span class="pill neutral" id="result-state">待执行</span>
+          </div>
+          <p class="result-message" id="result-message">上传图片后，后端会生成 `.pptx` 文件并自动触发下载。</p>
+          <ul class="warning-list" id="warning-list"></ul>
+          <a id="download-link" class="secondary-button hidden" href="#">重新下载</a>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Key Config</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="page-shell">
+    <div class="aurora aurora-left"></div>
+    <div class="aurora aurora-right"></div>
+    <main class="app-layout">
+      <aside class="side-panel">
+        <p class="eyebrow">Config Center</p>
+        <h1>配置项目依赖的 API Key</h1>
+        <p class="lead">
+          配置页只负责保存运行参数到 `.env.local`，后端读取配置后即可为转换接口提供服务。
+        </p>
+        <nav class="nav-links">
+          <a class="nav-link" href="/">转换页面</a>
+          <a class="nav-link active" href="/config">配置页面</a>
+        </nav>
+        <section class="status-card">
+          <div class="status-card-header">
+            <span>当前掩码配置</span>
+            <span class="pill neutral">只读</span>
+          </div>
+          <ul class="masked-list" id="masked-config">
+            <li>加载中</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="content-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h2>运行参数</h2>
+          </div>
+          <a class="text-link" href="/">返回转换页面</a>
+        </div>
+
+        <form id="config-form" class="card single-card">
+          <div class="form-grid">
+            <label>
+              <span>APP_HOST</span>
+              <input id="APP_HOST" name="APP_HOST" type="text" placeholder="127.0.0.1" />
+            </label>
+            <label>
+              <span>APP_PORT</span>
+              <input id="APP_PORT" name="APP_PORT" type="number" min="1" placeholder="5010" />
+            </label>
+            <label>
+              <span>APP_DEBUG</span>
+              <select id="APP_DEBUG" name="APP_DEBUG">
+                <option value="false">false</option>
+                <option value="true">true</option>
+              </select>
+            </label>
+            <label>
+              <span>UPLOAD_FOLDER</span>
+              <input id="UPLOAD_FOLDER" name="UPLOAD_FOLDER" type="text" placeholder="/path/to/storage" />
+            </label>
+            <label>
+              <span>MINERU_API_BASE</span>
+              <input id="MINERU_API_BASE" name="MINERU_API_BASE" type="url" placeholder="https://mineru.net" />
+            </label>
+            <label>
+              <span>MINERU_TOKEN</span>
+              <input id="MINERU_TOKEN" name="MINERU_TOKEN" type="password" placeholder="重新输入才会更新" />
+            </label>
+            <label>
+              <span>BAIDU_OCR_API_KEY</span>
+              <input id="BAIDU_OCR_API_KEY" name="BAIDU_OCR_API_KEY" type="password" placeholder="重新输入才会更新" />
+            </label>
+          </div>
+          <p class="form-note">已存在的密钥只显示掩码。留空表示保持原值不变。</p>
+          <button id="save-config-button" class="primary-button" type="submit">保存配置</button>
+        </form>
+
+        <section class="card result-card">
+          <div class="card-title-row">
+            <h3>保存结果</h3>
+            <span class="pill neutral" id="config-state">待保存</span>
+          </div>
+          <p class="result-message" id="config-message">修改配置后会写入 `.env.local`。</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='config.js') }}" defer></script>
+  </body>
+</html>

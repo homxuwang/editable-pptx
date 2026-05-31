@@ -5,7 +5,7 @@ import uuid
 from pathlib import Path
 from typing import List
 
-from flask import Flask, jsonify, request, send_file
+from flask import Flask, jsonify, render_template, request, send_file
 from PIL import Image
 from werkzeug.utils import secure_filename
 
@@ -19,7 +19,9 @@ IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 
 
 def create_app() -> Flask:
-    app = Flask(__name__)
+    templates_dir = Path(__file__).resolve().parent / "templates"
+    static_dir = Path(__file__).resolve().parent / "static"
+    app = Flask(__name__, template_folder=str(templates_dir), static_folder=str(static_dir))
     settings = get_settings()
     storage_dir = settings.storage_dir
     uploads_dir = storage_dir / "uploads"
@@ -46,6 +48,14 @@ def create_app() -> Flask:
                 },
             }
         )
+
+    @app.get("/")
+    def index_page():
+        return render_template("index.html")
+
+    @app.get("/config")
+    def config_page():
+        return render_template("config.html")
 
     @app.get("/api/config")
     def get_config():
@@ -150,4 +160,3 @@ def create_app() -> Flask:
         return send_file(target, as_attachment=True, download_name=safe_filename)
 
     return app
-
